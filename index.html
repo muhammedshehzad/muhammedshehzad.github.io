@@ -13,7 +13,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     @font-face {
@@ -65,23 +65,20 @@
     .button { background: var(--ink); color: #fff; text-decoration: none; padding: .6em 1.15em .52em; border-radius: 8px; }
     .button:hover { background: var(--focus); }
 
-    .project { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 18px; padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+    .project { display: grid; grid-template-columns: minmax(0, 1fr); padding: 22px 0 26px; border-top: 1px solid var(--rule); }
     #work > h2 { margin-bottom: 16px; }
     .icon { width: 48px; height: 48px; border-radius: 22%; box-shadow: 0 0 0 1px rgb(0 0 0 / .08); }
-    .project .head { align-self: center; }
-    .project .text, .project .spec, .project .shots { grid-column: 1 / -1; margin-top: 12px; }
+    .project .head { display: flex; align-items: center; gap: 16px; min-height: 48px; }
+    .project .text, .project .spec, .project .shots { margin-top: 12px; }
     .project .text { max-width: 35em; }
     .role { font-size: 1rem; line-height: 1.35; }
     .spec, .tools { font-size: 1rem; line-height: 1.4; }
     .spec div { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); padding: 3px 0; }
     .spec dt, .tools dt { color: var(--ink); font-weight: 600; }
     .spec dd a { margin-right: .5em; white-space: nowrap; }
-    @container (min-width: 460px) { .project .text, .project .spec, .project .shots { grid-column: 2 / -1; } }
     @container (min-width: 700px) {
-      .project { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 18.25em); }
-      .project .head { grid-column: 2 / -1; }
-      .project .text { grid-column: 2; }
-      .project .spec { grid-column: 3; }
+      .project { grid-template-columns: minmax(0, 1fr) minmax(0, 19em); column-gap: clamp(24px, 4cqw, 48px); }
+      .project .head, .project .shots { grid-column: 1 / -1; }
     }
 
     /* screens under each project, used until the phone takes over */
@@ -90,12 +87,11 @@
 
     /* one diagram: put the details beside it so the row is full */
     @container (max-width: 699px) {
-      body:not(.phone-on) .one { grid-template-columns: 48px 114px minmax(0, 1fr); }
-      body:not(.phone-on) .one .head { grid-column: 2 / -1; }
-      body:not(.phone-on) .one .text { grid-column: 1 / -1; }
-      body:not(.phone-on) .one .shots { grid-column: 1 / 3; grid-row: 3; }
+      body:not(.phone-on) .one { grid-template-columns: 180px minmax(0, 1fr); column-gap: 18px; }
+      body:not(.phone-on) .one .head, body:not(.phone-on) .one .text { grid-column: 1 / -1; }
+      body:not(.phone-on) .one .shots { grid-column: 1; grid-row: 3; }
       body:not(.phone-on) .one .shots > * { width: 180px; height: 390px; }
-      body:not(.phone-on) .one .spec { grid-column: 3; grid-row: 3; align-self: start; }
+      body:not(.phone-on) .one .spec { grid-column: 2; grid-row: 3; align-self: start; }
       body:not(.phone-on) .one .spec div { grid-template-columns: 1fr; padding: 0 0 12px; }
     }
 
@@ -105,11 +101,12 @@
     .widget img { width: 148px; height: 148px; object-fit: cover; order: 2; }
     .widget p { padding-top: 16px; line-height: 1.25; font-size: 15px; }
     .widget b { display: block; max-width: 6em; color: var(--ink); font-size: 20px; font-weight: 600; line-height: 1.1; margin-bottom: 4px; }
-    .icons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 8px; margin-top: 18px; }
-    .icons a, .dock a { display: block; text-decoration: none; text-align: center; font-size: 13px; line-height: 1.2; }
-    .icons img, .dock svg { width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 23%; }
-    .icons a:active img, .dock a:active svg { filter: brightness(.8); }
-    .hint, .dock { display: none; }
+    .icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; margin-top: 18px; }
+    .icons a { display: block; text-decoration: none; text-align: center; font-size: 13px; line-height: 1.2; }
+    .icons img { width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 23%; }
+    .icons span { display: block; margin: 0 -12px; white-space: nowrap; }
+    .icons a:active img { filter: brightness(.8); }
+    .hint { display: none; }
 
     /* phone */
     .device[hidden] { display: none; }
@@ -135,17 +132,15 @@
       .screen .widget img { width: 57cqw; height: 60cqw; margin-left: -16cqw; }
       .screen .widget p { position: relative; z-index: 1; padding-top: 6cqw; font-size: 4.4cqw; }
       .screen .widget b { font-size: 6.2cqw; }
-      .screen .icons { margin-top: 7cqw; gap: 5cqw 0; }
+      .screen .icons { margin-top: 6.5cqw; gap: 4.4cqw 0; }
       .screen .icons a { font-size: 3.9cqw; }
-      .screen .icons img, .screen .dock svg { width: 17.4cqw; height: 17.4cqw; margin-bottom: 1.6cqw; }
-      .screen .hint { display: block; position: absolute; left: 50%; bottom: 36cqw; transform: translateX(-50%); padding: 1.6cqw 4.4cqw 1.2cqw; border-radius: 6cqw; background: rgb(255 255 255 / .6); color: #000; font-size: 4.1cqw; white-space: nowrap; }
-      .screen .dock { position: absolute; left: 3.5cqw; right: 3.5cqw; bottom: 3.5cqw; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4.2cqw 2.4cqw; background: rgb(255 255 255 / .5); border-radius: 9.5cqw; }
-      .screen .dock svg { margin-bottom: 0; }
+      .screen .icons img { width: 17.4cqw; height: 17.4cqw; margin-bottom: 1.6cqw; }
+      .screen .hint { display: block; position: absolute; left: 50%; bottom: 6cqw; transform: translateX(-50%); padding: 1.6cqw 4.4cqw 1.2cqw; border-radius: 6cqw; background: rgb(255 255 255 / .6); color: #000; font-size: 4.1cqw; white-space: nowrap; }
       .caption { display: flex; justify-content: space-between; gap: 16px; min-height: 1.4em; margin-top: 12px; padding: 0 6px; font-size: .9375rem; line-height: 1.35; }
       .dots { display: flex; gap: 7px; padding-top: .4em; flex: none; }
       .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--rule); }
       .dots i.on { background: #000; }
-      .phone-on .project.live .icon { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000; }
+      .phone-on .project.live { border-top-color: #000; box-shadow: 0 -1px 0 #000; }
       .phone-on .project:last-child { padding-bottom: 28px; }
     }
 
@@ -155,7 +150,8 @@
     .lead { display: grid; gap: 8px 48px; margin-bottom: 28px; }
     .lead p { max-width: 36em; }
     .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5em), 1fr)); gap: 26px 32px; }
-    .apps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
+    .apps li:target .icon { box-shadow: 0 0 0 3px #fff, 0 0 0 5px #000; }
+    .apps li { scroll-margin-top: 110px; display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; }
     .get { margin-top: 3px; font-size: 1rem; line-height: 1.4; }
     .get a { margin-right: .7em; white-space: nowrap; }
     .split { display: grid; gap: 48px clamp(40px, 6vw, 96px); }
@@ -198,28 +194,20 @@
 
         <section class="home" aria-label="Apps">
           <div class="widget"><img src="assets/IMG_20260427_153928_859.webp" width="600" height="600" alt="Muhammed Shehzad"><p><b>Muhammed Shehzad</b>Flutter developer</p></div>
-          <ul class="icons"><li><a href="#mobo-sales"><img src="assets/icons/mobo-sales.webp" width="52" height="52" alt=""><span>Sales</span></a></li><li><a href="#hr-app"><img src="assets/icons/hr-app.svg" width="52" height="52" alt=""><span>HR</span></a></li><li><a href="#card-pos"><img src="assets/icons/card-pos.svg" width="52" height="52" alt=""><span>Card POS</span></a></li><li><a href="#mobo-discuss"><img src="assets/icons/discuss.svg" width="52" height="52" alt=""><span>Discuss</span></a></li><li><a href="#mobo-delivery"><img src="assets/icons/mobo-delivery.webp" width="52" height="52" alt=""><span>Delivery</span></a></li><li><a href="#finance-tracker"><img src="assets/icons/finance-tracker.webp" width="52" height="52" alt=""><span>Finance</span></a></li><li><a href="#kpi-dashboard"><img src="assets/icons/kpi.svg" width="52" height="52" alt=""><span>KPI</span></a></li><li><a href="#mobo-billing"><img src="assets/icons/mobo-billing.webp" width="52" height="52" alt=""><span>Billing</span></a></li></ul>
+          <ul class="icons"><li><a href="#mobo-sales"><img src="assets/icons/mobo-sales.webp" width="52" height="52" alt=""><span>Sales</span></a></li><li><a href="#mobo-delivery"><img src="assets/icons/mobo-delivery.webp" width="52" height="52" alt=""><span>Delivery</span></a></li><li><a href="#finance-tracker"><img src="assets/icons/finance-tracker.webp" width="52" height="52" alt=""><span>Finance</span></a></li><li><a href="#mobo-billing"><img src="assets/icons/mobo-billing.webp" width="52" height="52" alt=""><span>Billing</span></a></li><li><a href="#app-mobo-fullsuite"><img src="assets/icons/mobo-fullsuite.webp" width="52" height="52" alt=""><span>FullSuite</span></a></li><li><a href="#app-mobo-crm"><img src="assets/icons/mobo-crm.webp" width="52" height="52" alt=""><span>CRM</span></a></li><li><a href="#app-mobo-pos"><img src="assets/icons/mobo-pos.webp" width="52" height="52" alt=""><span>POS</span></a></li><li><a href="#app-mobo-attendance"><img src="assets/icons/mobo-attendance.webp" width="52" height="52" alt=""><span>Attendance</span></a></li><li><a href="#app-mobo-expenses"><img src="assets/icons/mobo-expenses.webp" width="52" height="52" alt=""><span>Expenses</span></a></li><li><a href="#app-mobo-fleet"><img src="assets/icons/mobo-fleet.webp" width="52" height="52" alt=""><span>Fleet</span></a></li><li><a href="#app-mobo-inventory"><img src="assets/icons/mobo-inventory.webp" width="52" height="52" alt=""><span>Inventory</span></a></li><li><a href="#app-mobo-manufacturing"><img src="assets/icons/mobo-manufacturing.webp" width="52" height="52" alt=""><span>Manufacturing</span></a></li><li><a href="#app-mobo-rental"><img src="assets/icons/mobo-rental.webp" width="52" height="52" alt=""><span>Rental</span></a></li><li><a href="#app-mobo-todo"><img src="assets/icons/mobo-todo.webp" width="52" height="52" alt=""><span>Todo</span></a></li><li><a href="#app-horilla-mobile"><img src="assets/icons/horilla-mobile.webp" width="52" height="52" alt=""><span>Horilla</span></a></li></ul>
           <p class="hint">Tap an app to see it</p>
-          <ul class="dock">
-            <li><a href="mailto:shehzadchechu7@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#1F4FBF"/><rect x="21" y="29" width="54" height="39" rx="6" fill="#fff"/><path d="m24 34 24 18 24-18" fill="none" stroke="#1F4FBF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="https://github.com/muhammedshehzad" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 96 96"><rect width="96" height="96"/><path d="M36 32 20 48l16 16m24-32 16 16-16 16M53 27 43 69" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="https://www.linkedin.com/in/muhammed-shehzad-573094201/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#fff"/><circle cx="48" cy="37" r="13" fill="#1F4FBF"/><path d="M23 74c2-15 12-21 25-21s23 6 25 21z" fill="#1F4FBF"/></svg></a></li>
-            <li><a href="#apps" aria-label="Store apps" title="Store apps"><svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#fff"/><rect x="22" y="22" width="23" height="23" rx="6" fill="#C03355"/><rect x="51" y="22" width="23" height="23" rx="6" fill="#1F4FBF"/><rect x="22" y="51" width="23" height="23" rx="6" fill="#0F5C4A"/><rect x="51" y="51" width="23" height="23" rx="6" fill="#F0B429"/></svg></a></li>
-          </ul>
         </section>
 
         <section id="work" aria-labelledby="work-h">
           <h2 id="work-h">Work</h2>
           <article class="project" id="mobo-sales" data-captions="Welcome screen|Customers and products|Orders and settings">
-            <img class="icon" src="assets/icons/mobo-sales.webp" width="48" height="48" alt="">
-            <div class="head"><h3>mobo Sales</h3><p class="role">Built at Cybrosys, open source</p></div>
+            <div class="head"><img class="icon" src="assets/icons/mobo-sales.webp" width="48" height="48" alt=""><div><h3>mobo Sales</h3><p class="role">Built at Cybrosys, open source</p></div></div>
             <p class="text">Quotations, invoices, payments, deliveries and stock for sales teams, with signature capture, voice search and business card scanning. One codebase supports four Odoo versions.</p>
             <dl class="spec"><div><dt>Stack</dt><dd>Flutter, Provider, Odoo API</dd></div><div><dt>Tests</dt><dd>1,390+</dd></div><div><dt>Downloads</dt><dd>800+ on Google Play</dd></div><div><dt>Get it</dt><dd><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_sales" target="_blank" rel="noopener" aria-label="mobo Sales: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6754192867" target="_blank" rel="noopener" aria-label="mobo Sales: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_sales" target="_blank" rel="noopener" aria-label="mobo Sales: Code">Code</a></dd></div></dl>
             <div class="shots" tabindex="0" role="group" aria-label="mobo Sales screens"><img src="assets/screens/sales-1.webp" alt="mobo Sales welcome screen" width="640" height="1385" loading="lazy" decoding="async"><img src="assets/screens/sales-2.webp" alt="mobo Sales customers, products and invoices screens" width="640" height="1385" loading="lazy" decoding="async"><img src="assets/screens/sales-3.webp" alt="mobo Sales order and configuration screens" width="640" height="1385" loading="lazy" decoding="async"></div>
           </article>
           <article class="project one" id="hr-app" data-captions="Diagram. Client screens are private.">
-            <img class="icon" src="assets/icons/hr-app.svg" width="48" height="48" alt="">
-            <div class="head"><h3>Enterprise HR app</h3><p class="role">Built at Cybrosys for a client</p></div>
+            <div class="head"><div><h3>Enterprise HR app</h3><p class="role">Built at Cybrosys for a client</p></div></div>
             <p class="text">Staff clock in by GPS and handle leave, payslips, salary advances and team chat in one app. It keeps working offline, emergency SOS included, and runs in English and Arabic.</p>
             <dl class="spec"><div><dt>Stack</dt><dd>Flutter, Riverpod, Odoo JSON‑RPC, Hive</dd></div><div><dt>Released</dt><dd>Google Play, and privately on the App Store</dd></div></dl>
             <div class="shots" tabindex="0" role="group" aria-label="Enterprise HR app screens"><svg class="diagram" viewBox="0 0 290 628" role="img" aria-label="Diagram: a worker inside a 200 metre circle around the site can clock in, a worker outside it cannot, and a QR code is the fallback."><rect width="290" height="628" fill="#1F4FBF"/><text x="28" y="92" font-size="25" font-weight="600" fill="#fff">Clock-in counts only</text><text x="28" y="121" font-size="25" font-weight="600" fill="#fff">inside the site</text>
@@ -232,15 +220,13 @@
 <text x="102" y="531" font-size="17" fill="#fff">No usable GPS?</text><text x="102" y="553" font-size="17" fill="#fff">Scan the QR code.</text></svg></div>
           </article>
           <article class="project one" id="card-pos" data-captions="Diagram. Client screens are private.">
-            <img class="icon" src="assets/icons/card-pos.svg" width="48" height="48" alt="">
-            <div class="head"><h3>Point of sale with card terminals</h3><p class="role">Built at Cybrosys for a hospitality client</p></div>
+            <div class="head"><div><h3>Point of sale with card terminals</h3><p class="role">Built at Cybrosys for a hospitality client</p></div></div>
             <p class="text">Runs Odoo POS inside the app, sends sales and refunds to the card terminal through native Kotlin, and writes the result back to the order.</p>
             <dl class="spec"><div><dt>Stack</dt><dd>Flutter, Kotlin, Provider, Odoo POS</dd></div><div><dt>Released</dt><dd>Google Play</dd></div></dl>
             <div class="shots" tabindex="0" role="group" aria-label="Point of sale with card terminals screens"><svg class="diagram" viewBox="0 0 290 628" role="img" aria-label="Diagram: the order total goes from Odoo POS through native Kotlin to the card terminal, and the result is saved on the order."><rect width="290" height="628" fill="#0F5C4A"/><text x="28" y="92" font-size="25" font-weight="600" fill="#fff">The card terminal</text><text x="28" y="121" font-size="25" font-weight="600" fill="#fff">settles the order</text><rect x="28" y="168" width="234" height="64" rx="12" fill="none" stroke="#fff" stroke-width="2"/><text x="46" y="196" font-size="17.500" font-weight="600" fill="#fff">Odoo POS</text><text x="46" y="216" font-size="14" fill="#fff" fill-opacity=".85">sends the order total</text><path d="M145 236v26m-6-7 6 7 6-7" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="266" width="234" height="64" rx="12" fill="none" stroke="#fff" stroke-width="2"/><text x="46" y="294" font-size="17.500" font-weight="600" fill="#fff">Native Kotlin</text><text x="46" y="314" font-size="14" fill="#fff" fill-opacity=".85">starts the sale or refund</text><path d="M145 334v26m-6-7 6 7 6-7" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="364" width="234" height="64" rx="12" fill="none" stroke="#fff" stroke-width="2"/><text x="46" y="392" font-size="17.500" font-weight="600" fill="#fff">Card terminal</text><text x="46" y="412" font-size="14" fill="#fff" fill-opacity=".85">customer taps the card</text><path d="M145 432v26m-6-7 6 7 6-7" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="462" width="234" height="64" rx="12" fill="#fff" stroke="#fff" stroke-width="2"/><text x="46" y="490" font-size="17.500" font-weight="600" fill="#0F5C4A">Odoo order</text><text x="46" y="510" font-size="14" fill="#0F5C4A" fill-opacity=".85">saved with the result</text></svg></div>
           </article>
           <article class="project one" id="mobo-discuss" data-captions="Diagram. The app launches soon.">
-            <img class="icon" src="assets/icons/discuss.svg" width="48" height="48" alt="">
-            <div class="head"><h3>mobo Discuss</h3><p class="role">Building at Cybrosys, launching soon</p></div>
+            <div class="head"><div><h3>mobo Discuss</h3><p class="role">Building at Cybrosys, launching soon</p></div></div>
             <p class="text">Team chat for Odoo with voice and video calls, screen sharing and end-to-end encrypted push. On Android, native Kotlin makes calls ring even when the app is closed.</p>
             <dl class="spec"><div><dt>Stack</dt><dd>Flutter, Riverpod, WebRTC, Kotlin, Swift</dd></div><div><dt>Tests</dt><dd>1,290+</dd></div></dl>
             <div class="shots" tabindex="0" role="group" aria-label="mobo Discuss screens"><svg class="diagram" viewBox="0 0 290 628" role="img" aria-label="Diagram: Odoo encrypts the call alert, a relay server that cannot read it passes it on, and the Android phone rings even when the app is closed."><rect width="290" height="628" fill="#4636A6"/><text x="28" y="92" font-size="25" font-weight="600" fill="#fff">A closed app</text><text x="28" y="121" font-size="25" font-weight="600" fill="#fff">still rings</text>
@@ -251,22 +237,19 @@
 <g fill="#fff"><text x="126" y="190" font-size="17.500" font-weight="600">Someone calls</text><text x="126" y="211" font-size="15">Odoo encrypts the alert</text><text x="126" y="343" font-size="17.500" font-weight="600">Relay server</text><text x="126" y="364" font-size="15">can't read it</text><text x="132" y="511" font-size="17.500" font-weight="600">Android phone</text><text x="132" y="532" font-size="15">Kotlin service rings</text></g></svg></div>
           </article>
           <article class="project" id="mobo-delivery" data-captions="Route planner|Home|Picking details">
-            <img class="icon" src="assets/icons/mobo-delivery.webp" width="48" height="48" alt="">
-            <div class="head"><h3>mobo Delivery</h3><p class="role">Contributor at Cybrosys, open source</p></div>
+            <div class="head"><img class="icon" src="assets/icons/mobo-delivery.webp" width="48" height="48" alt=""><div><h3>mobo Delivery</h3><p class="role">Contributor at Cybrosys, open source</p></div></div>
             <p class="text">For drivers and warehouse staff. I overhauled the multi-stop route planner, added lot and serial number editing, and worked on offline sync conflicts.</p>
             <dl class="spec"><div><dt>Stack</dt><dd>Flutter, BLoC, maps, offline sync</dd></div><div><dt>Get it</dt><dd><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_delivery" target="_blank" rel="noopener" aria-label="mobo Delivery: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756039115" target="_blank" rel="noopener" aria-label="mobo Delivery: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_delivery" target="_blank" rel="noopener" aria-label="mobo Delivery: Code">Code</a></dd></div></dl>
             <div class="shots" tabindex="0" role="group" aria-label="mobo Delivery screens"><img src="assets/screens/delivery-1.webp" alt="mobo Delivery route planner with two stops on a map" width="640" height="1425" loading="lazy" decoding="async"><img src="assets/screens/delivery-2.webp" alt="mobo Delivery home screen" width="640" height="1425" loading="lazy" decoding="async"><img src="assets/screens/delivery-3.webp" alt="mobo Delivery picking details" width="640" height="1425" loading="lazy" decoding="async"></div>
           </article>
           <article class="project" id="finance-tracker" data-captions="Captured payments|Daily view|Stats|Monthly insights">
-            <img class="icon" src="assets/icons/finance-tracker.webp" width="48" height="48" alt="">
-            <div class="head"><h3>Finance Tracker</h3><p class="role">Personal project</p></div>
+            <div class="head"><img class="icon" src="assets/icons/finance-tracker.webp" width="48" height="48" alt=""><div><h3>Finance Tracker</h3><p class="role">Personal project</p></div></div>
             <p class="text">Catches UPI payments from notifications and bank SMS with a native Kotlin listener, and reads payment screenshots and voice notes. Entries stay on the phone, with optional Google Drive backup.</p>
             <dl class="spec"><div><dt>Stack</dt><dd>Flutter, Riverpod, SQLite, Kotlin</dd></div><div><dt>Tests</dt><dd>140+, run by GitHub Actions</dd></div><div><dt>Get it</dt><dd><a href="https://github.com/muhammedshehzad/Finance-Tracker" target="_blank" rel="noopener" aria-label="Finance Tracker: Code">Code</a></dd></div></dl>
             <div class="shots" tabindex="0" role="group" aria-label="Finance Tracker screens"><img src="assets/screens/finance-1.webp" alt="Finance Tracker captured payments waiting for review" width="360" height="780" loading="lazy" decoding="async"><img src="assets/screens/finance-2.webp" alt="Finance Tracker daily view" width="360" height="780" loading="lazy" decoding="async"><img src="assets/screens/finance-3.webp" alt="Finance Tracker spending by category" width="360" height="780" loading="lazy" decoding="async"><img src="assets/screens/finance-4.webp" alt="Finance Tracker monthly insights" width="360" height="780" loading="lazy" decoding="async"></div>
           </article>
           <article class="project one" id="kpi-dashboard" data-captions="Diagram of the chart editor">
-            <img class="icon" src="assets/icons/kpi.svg" width="48" height="48" alt="">
-            <div class="head"><h3>mobo KPI Dashboard</h3><p class="role">Built at Cybrosys</p></div>
+            <div class="head"><div><h3>mobo KPI Dashboard</h3><p class="role">Built at Cybrosys</p></div></div>
             <p class="text">An analytics app I took from nothing to a working first version in 10 days. Its chart editor previews live business data, and ready-made dashboards cover 10 business modules.</p>
             <dl class="spec"><div><dt>Stack</dt><dd>Flutter, Riverpod, Clean Architecture</dd></div><div><dt>Tests</dt><dd>870+</dd></div></dl>
             <div class="shots" tabindex="0" role="group" aria-label="mobo KPI Dashboard screens"><svg class="diagram" viewBox="0 0 290 628" role="img" aria-label="Diagram: changing a chart's type, grouping or period updates a preview built on live data."><rect width="290" height="628" fill="#F0B429"/><text x="28" y="92" font-size="25" font-weight="600" fill="#000">Edit the chart,</text><text x="28" y="121" font-size="25" font-weight="600" fill="#000">watch live data</text>
@@ -275,8 +258,7 @@
 <g fill="none" stroke="#000" stroke-width="2"><rect x="28" y="492" width="234" height="44" rx="12"/><rect x="28" y="546" width="234" height="44" rx="12"/><path d="m232 511 6 6 6-6m-12 54 6 6 6-6" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></g><text x="44" y="520" font-size="16.500" font-weight="600">Group by</text><text x="44" y="574" font-size="16.500" font-weight="600">Period</text></svg></div>
           </article>
           <article class="project" id="mobo-billing" data-captions="Dashboard|Invoice|Credit notes">
-            <img class="icon" src="assets/icons/mobo-billing.webp" width="48" height="48" alt="">
-            <div class="head"><h3>mobo Billing</h3><p class="role">Contributor at Cybrosys, open source</p></div>
+            <div class="head"><img class="icon" src="assets/icons/mobo-billing.webp" width="48" height="48" alt=""><div><h3>mobo Billing</h3><p class="role">Contributor at Cybrosys, open source</p></div></div>
             <p class="text">Invoices, credit notes and payments for Odoo. I've worked on it from the early stages, including two-factor sign-in, session handling and tests.</p>
             <dl class="spec"><div><dt>Stack</dt><dd>Flutter, Provider, Odoo RPC</dd></div><div><dt>Get it</dt><dd><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_billing" target="_blank" rel="noopener" aria-label="mobo Billing: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6758338617" target="_blank" rel="noopener" aria-label="mobo Billing: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_billing" target="_blank" rel="noopener" aria-label="mobo Billing: Code">Code</a></dd></div></dl>
             <div class="shots" tabindex="0" role="group" aria-label="mobo Billing screens"><img src="assets/screens/billing-1.webp" alt="mobo Billing dashboard" width="640" height="1391" loading="lazy" decoding="async"><img src="assets/screens/billing-2.webp" alt="mobo Billing invoice details" width="640" height="1391" loading="lazy" decoding="async"><img src="assets/screens/billing-3.webp" alt="mobo Billing credit notes" width="640" height="1391" loading="lazy" decoding="async"></div>
@@ -289,21 +271,21 @@
     <section id="apps" class="wide" aria-labelledby="apps-h">
       <div class="lead"><h2 id="apps-h">Live on Google Play and the App Store</h2><p>Cybrosys apps I've built, worked on or taken through store review. They all belong to Cybrosys Technologies.</p></div>
       <ul class="apps">
-        <li><img class="icon" src="assets/icons/mobo-sales.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Sales</h3><p class="role">Built it</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_sales" target="_blank" rel="noopener" aria-label="mobo Sales: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6754192867" target="_blank" rel="noopener" aria-label="mobo Sales: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_sales" target="_blank" rel="noopener" aria-label="mobo Sales: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-delivery.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Delivery</h3><p class="role">Contributor</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_delivery" target="_blank" rel="noopener" aria-label="mobo Delivery: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756039115" target="_blank" rel="noopener" aria-label="mobo Delivery: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_delivery" target="_blank" rel="noopener" aria-label="mobo Delivery: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-billing.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Billing</h3><p class="role">Contributor</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_billing" target="_blank" rel="noopener" aria-label="mobo Billing: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6758338617" target="_blank" rel="noopener" aria-label="mobo Billing: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_billing" target="_blank" rel="noopener" aria-label="mobo Billing: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-fullsuite.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo FullSuite</h3><p class="role">Fixes and releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.odoo_mobile_community" target="_blank" rel="noopener" aria-label="mobo FullSuite: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6743953967" target="_blank" rel="noopener" aria-label="mobo FullSuite: App Store">App Store</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-crm.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo CRM</h3><p class="role">Fixes and releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_crm" target="_blank" rel="noopener" aria-label="mobo CRM: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756002668" target="_blank" rel="noopener" aria-label="mobo CRM: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_crm" target="_blank" rel="noopener" aria-label="mobo CRM: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-pos.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo POS</h3><p class="role">Fixes and releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_pos" target="_blank" rel="noopener" aria-label="mobo POS: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756057661" target="_blank" rel="noopener" aria-label="mobo POS: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_pos" target="_blank" rel="noopener" aria-label="mobo POS: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-attendance.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Attendance</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_attendance" target="_blank" rel="noopener" aria-label="mobo Attendance: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6758201791" target="_blank" rel="noopener" aria-label="mobo Attendance: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_attendance" target="_blank" rel="noopener" aria-label="mobo Attendance: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-expenses.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Expenses</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_expenses" target="_blank" rel="noopener" aria-label="mobo Expenses: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6757782897" target="_blank" rel="noopener" aria-label="mobo Expenses: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_expense" target="_blank" rel="noopener" aria-label="mobo Expenses: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-fleet.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Fleet</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_projects" target="_blank" rel="noopener" aria-label="mobo Fleet: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6757746252" target="_blank" rel="noopener" aria-label="mobo Fleet: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_fleet" target="_blank" rel="noopener" aria-label="mobo Fleet: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-inventory.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Inventory</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_inventory" target="_blank" rel="noopener" aria-label="mobo Inventory: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6757256486" target="_blank" rel="noopener" aria-label="mobo Inventory: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_inventory" target="_blank" rel="noopener" aria-label="mobo Inventory: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-manufacturing.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Manufacturing</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_manufacturing_app" target="_blank" rel="noopener" aria-label="mobo Manufacturing: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756054646" target="_blank" rel="noopener" aria-label="mobo Manufacturing: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_manufacturing" target="_blank" rel="noopener" aria-label="mobo Manufacturing: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-rental.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Rental</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_rental" target="_blank" rel="noopener" aria-label="mobo Rental: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6758336679" target="_blank" rel="noopener" aria-label="mobo Rental: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_rental" target="_blank" rel="noopener" aria-label="mobo Rental: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/mobo-todo.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Todo</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_todo" target="_blank" rel="noopener" aria-label="mobo Todo: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6757523580" target="_blank" rel="noopener" aria-label="mobo Todo: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_todo" target="_blank" rel="noopener" aria-label="mobo Todo: Code">Code</a></p></div></li>
-        <li><img class="icon" src="assets/icons/horilla-mobile.webp" width="48" height="48" alt="" loading="lazy"><div><h3>Horilla Mobile</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.horilla_project" target="_blank" rel="noopener" aria-label="Horilla Mobile: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6744724397" target="_blank" rel="noopener" aria-label="Horilla Mobile: App Store">App Store</a></p></div></li>
-        <li class="more"><img class="icon" src="assets/icons/store-apps.svg" width="48" height="48" alt=""><div><h3>The full mobo suite</h3><p class="role">Every app, by Cybrosys</p><p class="get"><a href="https://www.cybrosys.com/mobo/" target="_blank" rel="noopener">Website</a> <a href="https://play.google.com/store/apps/dev?id=7163004064816759344" target="_blank" rel="noopener" aria-label="mobo suite: Google Play">Google Play</a> <a href="https://github.com/mobo-open-source" target="_blank" rel="noopener" aria-label="mobo suite: Code">Code</a></p></div></li>
+        <li id="app-mobo-sales"><img class="icon" src="assets/icons/mobo-sales.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Sales</h3><p class="role">Built it</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_sales" target="_blank" rel="noopener" aria-label="mobo Sales: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6754192867" target="_blank" rel="noopener" aria-label="mobo Sales: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_sales" target="_blank" rel="noopener" aria-label="mobo Sales: Code">Code</a></p></div></li>
+        <li id="app-mobo-delivery"><img class="icon" src="assets/icons/mobo-delivery.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Delivery</h3><p class="role">Contributor</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_delivery" target="_blank" rel="noopener" aria-label="mobo Delivery: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756039115" target="_blank" rel="noopener" aria-label="mobo Delivery: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_delivery" target="_blank" rel="noopener" aria-label="mobo Delivery: Code">Code</a></p></div></li>
+        <li id="app-mobo-billing"><img class="icon" src="assets/icons/mobo-billing.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Billing</h3><p class="role">Contributor</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_billing" target="_blank" rel="noopener" aria-label="mobo Billing: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6758338617" target="_blank" rel="noopener" aria-label="mobo Billing: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_billing" target="_blank" rel="noopener" aria-label="mobo Billing: Code">Code</a></p></div></li>
+        <li id="app-mobo-fullsuite"><img class="icon" src="assets/icons/mobo-fullsuite.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo FullSuite</h3><p class="role">Fixes and releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.odoo_mobile_community" target="_blank" rel="noopener" aria-label="mobo FullSuite: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6743953967" target="_blank" rel="noopener" aria-label="mobo FullSuite: App Store">App Store</a></p></div></li>
+        <li id="app-mobo-crm"><img class="icon" src="assets/icons/mobo-crm.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo CRM</h3><p class="role">Fixes and releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_crm" target="_blank" rel="noopener" aria-label="mobo CRM: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756002668" target="_blank" rel="noopener" aria-label="mobo CRM: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_crm" target="_blank" rel="noopener" aria-label="mobo CRM: Code">Code</a></p></div></li>
+        <li id="app-mobo-pos"><img class="icon" src="assets/icons/mobo-pos.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo POS</h3><p class="role">Fixes and releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_pos" target="_blank" rel="noopener" aria-label="mobo POS: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756057661" target="_blank" rel="noopener" aria-label="mobo POS: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_pos" target="_blank" rel="noopener" aria-label="mobo POS: Code">Code</a></p></div></li>
+        <li id="app-mobo-attendance"><img class="icon" src="assets/icons/mobo-attendance.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Attendance</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_attendance" target="_blank" rel="noopener" aria-label="mobo Attendance: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6758201791" target="_blank" rel="noopener" aria-label="mobo Attendance: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_attendance" target="_blank" rel="noopener" aria-label="mobo Attendance: Code">Code</a></p></div></li>
+        <li id="app-mobo-expenses"><img class="icon" src="assets/icons/mobo-expenses.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Expenses</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_expenses" target="_blank" rel="noopener" aria-label="mobo Expenses: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6757782897" target="_blank" rel="noopener" aria-label="mobo Expenses: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_expense" target="_blank" rel="noopener" aria-label="mobo Expenses: Code">Code</a></p></div></li>
+        <li id="app-mobo-fleet"><img class="icon" src="assets/icons/mobo-fleet.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Fleet</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_projects" target="_blank" rel="noopener" aria-label="mobo Fleet: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6757746252" target="_blank" rel="noopener" aria-label="mobo Fleet: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_fleet" target="_blank" rel="noopener" aria-label="mobo Fleet: Code">Code</a></p></div></li>
+        <li id="app-mobo-inventory"><img class="icon" src="assets/icons/mobo-inventory.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Inventory</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_inventory" target="_blank" rel="noopener" aria-label="mobo Inventory: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6757256486" target="_blank" rel="noopener" aria-label="mobo Inventory: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_inventory" target="_blank" rel="noopener" aria-label="mobo Inventory: Code">Code</a></p></div></li>
+        <li id="app-mobo-manufacturing"><img class="icon" src="assets/icons/mobo-manufacturing.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Manufacturing</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_manufacturing_app" target="_blank" rel="noopener" aria-label="mobo Manufacturing: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6756054646" target="_blank" rel="noopener" aria-label="mobo Manufacturing: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_manufacturing" target="_blank" rel="noopener" aria-label="mobo Manufacturing: Code">Code</a></p></div></li>
+        <li id="app-mobo-rental"><img class="icon" src="assets/icons/mobo-rental.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Rental</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_rental" target="_blank" rel="noopener" aria-label="mobo Rental: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6758336679" target="_blank" rel="noopener" aria-label="mobo Rental: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_rental" target="_blank" rel="noopener" aria-label="mobo Rental: Code">Code</a></p></div></li>
+        <li id="app-mobo-todo"><img class="icon" src="assets/icons/mobo-todo.webp" width="48" height="48" alt="" loading="lazy"><div><h3>mobo Todo</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_todo" target="_blank" rel="noopener" aria-label="mobo Todo: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6757523580" target="_blank" rel="noopener" aria-label="mobo Todo: App Store">App Store</a> <a href="https://github.com/mobo-open-source/mobo_todo" target="_blank" rel="noopener" aria-label="mobo Todo: Code">Code</a></p></div></li>
+        <li id="app-horilla-mobile"><img class="icon" src="assets/icons/horilla-mobile.webp" width="48" height="48" alt="" loading="lazy"><div><h3>Horilla Mobile</h3><p class="role">Store releases</p><p class="get"><a href="https://play.google.com/store/apps/details?id=com.cybrosys.horilla_project" target="_blank" rel="noopener" aria-label="Horilla Mobile: Google Play">Google Play</a> <a href="https://apps.apple.com/app/id6744724397" target="_blank" rel="noopener" aria-label="Horilla Mobile: App Store">App Store</a></p></div></li>
+        <li class="more"><img class="icon" src="assets/icons/mobo.webp" width="48" height="48" alt=""><div><h3>The full mobo suite</h3><p class="role">Every app, by Cybrosys</p><p class="get"><a href="https://www.cybrosys.com/mobo/" target="_blank" rel="noopener">Website</a> <a href="https://play.google.com/store/apps/dev?id=7163004064816759344" target="_blank" rel="noopener" aria-label="mobo suite: Google Play">Google Play</a> <a href="https://github.com/mobo-open-source" target="_blank" rel="noopener" aria-label="mobo suite: Code">Code</a></p></div></li>
       </ul>
     </section>
 
@@ -378,13 +360,14 @@
       function mark(app) {
         const all = app ? [...app.firstElementChild.children] : [];
         const at = all.findIndex(n => n.classList.contains('now'));
-        note.textContent = app ? projects[layers.indexOf(app)].dataset.captions.split('|')[at] : 'Home screen';
+        note.textContent = app ? projects[layers.indexOf(app)].dataset.captions.split('|')[at] : 'Apps I built, worked on or released';
         dots.innerHTML = all.length > 1 ? all.map(n => `<i${n.classList.contains('now') ? ' class="on"' : ''}></i>`).join('') : '';
       }
 
       // where the app's icon sits on the home screen, as a clip for the opening animation
       function iconClip(i) {
-        const s = device.querySelector('.screen').getBoundingClientRect(), r = home.querySelectorAll('.icons img')[i].getBoundingClientRect();
+        const s = device.querySelector('.screen').getBoundingClientRect(), img = home.querySelector(`.icons a[href="#${projects[i].id}"] img`), r = img && img.getBoundingClientRect();
+        if (!r) return `inset(${s.height * .5}px ${s.width * .5}px round 14px)`;
         return `inset(${r.top - s.top}px ${s.right - r.right}px ${s.bottom - r.bottom}px ${r.left - s.left}px round 14px)`;
       }
 
@@ -439,8 +422,9 @@
       }
 
       // tapping an icon opens that app straight away, without passing through the ones above it
-      home.querySelectorAll('.icons a').forEach((a, i) => a.addEventListener('click', () => {
-        if (!layers || !wide.matches) return;
+      home.querySelectorAll('.icons a').forEach(a => a.addEventListener('click', () => {
+        const i = projects.findIndex(p => '#' + p.id === a.getAttribute('href'));
+        if (i < 0 || !layers || !wide.matches) return;
         show(i);
         clearTimeout(opening);
         opening = setTimeout(done, 1500);
