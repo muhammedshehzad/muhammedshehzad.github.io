@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhammed Shehzad — Flutter Developer</title>
-  <meta name="description" content="Muhammed Shehzad, Flutter developer at Cybrosys Technologies building production business apps for Android and iOS, connected to ERP backends and Firebase." />
+  <meta name="description" content="Muhammed Shehzad, Flutter developer at Cybrosys Technologies. Builds HR, sales and card payment apps for Android and iOS with Flutter, native Kotlin and Swift, and releases them on Google Play and the App Store." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap"
@@ -402,22 +402,7 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 1rem;
-    }
-
-    .skill-bar {
-      height: 2px;
-      background: var(--border);
-      border-radius: 2px;
-      overflow: hidden;
-    }
-
-    .skill-fill {
-      height: 100%;
-      background: var(--black);
-      border-radius: 2px;
-      width: 0;
-      transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-bottom: 0.5rem;
     }
 
     .skill-desc {
@@ -623,6 +608,78 @@
       transform: translate(3px, -3px);
     }
 
+    .proj-note {
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .proj-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.5rem;
+      margin-top: auto;
+    }
+
+    .proj-links .proj-link {
+      margin-top: 0;
+    }
+
+    /* ─── STORE APPS ───────────────────────────────────── */
+    #apps {
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .apps-intro {
+      color: #555;
+      max-width: 60ch;
+      margin: -1rem 0 2rem;
+    }
+
+    .apps-list {
+      list-style: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .app-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 340px;
+      gap: 1rem 2rem;
+      align-items: baseline;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .app-row .proj-links {
+      display: grid;
+      grid-template-columns: 130px 120px 1fr;
+      gap: 0;
+    }
+
+    .app-name {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+    }
+
+    .app-role {
+      font-size: 0.85rem;
+      color: #666;
+    }
+
+    .apps-note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 2rem;
+      max-width: 75ch;
+    }
+
+    .apps-note a {
+      color: var(--accent);
+    }
+
     /* ─── CONTACT ──────────────────────────────────────── */
     #contact {
       background: var(--black);
@@ -746,6 +803,13 @@
 
     .btn-send:hover {
       opacity: 0.8;
+    }
+
+    .form-note {
+      font-size: 0.82rem;
+      color: #aaa;
+      margin-top: 1rem;
+      min-height: 2.7em;
     }
 
     /* ─── FOOTER ───────────────────────────────────────── */
@@ -924,6 +988,17 @@
         gap: 3rem;
       }
 
+      .app-row {
+        grid-template-columns: 1fr auto;
+        gap: 0.6rem 1rem;
+      }
+
+      .app-row .proj-links {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 0.6rem 1.5rem;
+      }
+
       .footer-inner {
         flex-direction: column;
         text-align: center;
@@ -931,6 +1006,14 @@
     }
 
     @media (max-width: 600px) {
+      .proj-card {
+        padding: 2rem 1.5rem;
+      }
+
+      .proj-card .proj-links {
+        gap: 0.6rem 1rem;
+      }
+
       .skills-grid {
         grid-template-columns: 1fr;
       }
@@ -940,6 +1023,12 @@
 
 <body>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 12 12">
+      <path d="M2 10L10 2M10 2H4M10 2V8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+  </svg>
+
   <!-- NAV -->
   <nav>
     <a href="#home" class="nav-logo">Shehzad</a>
@@ -948,6 +1037,7 @@
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#apps">Store apps</a></li>
     </ul>
     <a href="#contact" class="nav-cta">Contact</a>
     <div class="hamburger" id="ham" aria-label="Menu">
@@ -961,6 +1051,7 @@
     <a href="#skills">Skills</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
+    <a href="#apps">Store apps</a>
     <a href="#contact">Contact</a>
   </div>
 
@@ -971,11 +1062,11 @@
         <p class="hero-eyebrow">Flutter Developer · Kozhikode, Kerala</p>
         <h1 class="hero-title">Muhammed<br><em>Shehzad</em></h1>
         <p class="hero-desc">
-          I build production Flutter apps for Android and iOS: business apps connected to ERP backends and Firebase, with real-time sync, offline support and native integrations, live on Google Play and the App Store.
+          I build mobile apps that businesses run on every day: staff attendance and payroll, card payments at the counter, sales and invoicing. I work in Flutter, write native Kotlin and Swift where the platform needs it, and take each app through to store release.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn-primary">View Work</a>
-          <a href="#contact" class="btn-outline">Get in Touch</a>
+          <a href="#apps" class="btn-outline">Store Links</a>
         </div>
         <div class="hero-social">
           <a href="https://github.com/muhammedshehzad" target="_blank">GitHub</a>
@@ -1013,23 +1104,23 @@
           <h2 class="section-title">Flutter developer building production business apps</h2>
           <div class="section-line"></div>
           <p>
-            I'm a Flutter developer at Cybrosys Technologies in Kozhikode, where I've worked since December 2024, first as a trainee and then as a developer. I build cross-platform business apps for HR, point of sale, sales and billing, used by real teams and shipped on both stores.
+            I'm a Flutter developer at Cybrosys Technologies in Kozhikode, where I've worked since December 2024, first as a trainee and then as a developer. I've built an enterprise HR app, a point-of-sale app that drives card terminals, mobo Sales, a KPI dashboard, and mobo Discuss, a chat and calling app that launches soon.
           </p>
           <p>
-            I connect apps to the systems businesses run on: ERP backends like Odoo (JSON-RPC, REST and websockets) and Firebase (Auth, Firestore, Cloud Messaging). My work includes native Kotlin integration with card-payment terminals, real-time WebRTC voice and video calling, offline caching and full Arabic RTL. I also handle the full release cycle, from signing to review and publishing on Google Play and the App Store.
+            Much of that work goes past Flutter itself: native Kotlin for card payments and for calls that ring when the app is closed, Swift for iPhone call alerts and encrypted push, and WebRTC for voice, video and screen sharing. On the backend side I connect apps to ERP systems such as Odoo, REST APIs and Firebase, with offline support and full Arabic RTL.
           </p>
           <p>
-            I work with Clean Architecture, Riverpod and Provider, and I write tests: Mobo Sales ships with more than 1,300 of them. Based in Kozhikode, Kerala.
+            I test what I ship: mobo Sales has 1,390+ automated tests and mobo Discuss has 1,290+. I've also taken more than 15 apps through Google Play and App Store review, and presented our apps in 45+ live product demos.
           </p>
           <div class="about-tags">
             <span class="tag">Flutter</span>
-            <span class="tag">ERP &amp; API Integration</span>
-            <span class="tag">Riverpod</span>
+            <span class="tag">Kotlin &amp; Swift</span>
+            <span class="tag">WebRTC calling</span>
+            <span class="tag">Card payments</span>
+            <span class="tag">ERP &amp; API integration</span>
             <span class="tag">Clean Architecture</span>
-            <span class="tag">Firebase</span>
-            <span class="tag">Real-time &amp; WebRTC</span>
+            <span class="tag">Offline support</span>
             <span class="tag">Arabic RTL</span>
-            <span class="tag">Offline-first</span>
             <span class="tag">Play Store &amp; App Store</span>
           </div>
         </div>
@@ -1044,72 +1135,72 @@
       <h2 class="section-title fade-in">What I work with</h2>
       <div class="section-line fade-in"></div>
 
-      <div class="skills-grid fade-in" id="skills-grid">
+      <div class="skills-grid fade-in">
         <div class="skill-cell">
-          <div class="skill-name">Flutter</div>
-          <div class="skill-level">Expert · 95%</div>
-          <div class="skill-bar">
-            <div class="skill-fill" data-w="95"></div>
-          </div>
-          <div class="skill-desc">Production cross-platform apps for Android and iOS.</div>
+          <div class="skill-name">Flutter &amp; Dart</div>
+          <div class="skill-level">Main stack</div>
+          <div class="skill-desc">Production apps for Android and iOS, with Freezed and code generation.</div>
         </div>
         <div class="skill-cell">
-          <div class="skill-name">Dart</div>
-          <div class="skill-level">Expert · 90%</div>
-          <div class="skill-bar">
-            <div class="skill-fill" data-w="90"></div>
-          </div>
-          <div class="skill-desc">Clean, typed, testable Dart with Freezed and code generation.</div>
+          <div class="skill-name">Kotlin &amp; Swift</div>
+          <div class="skill-level">Native code</div>
+          <div class="skill-desc">Card terminals, call services, notification listeners and push extensions.</div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-name">Real-time &amp; Calling</div>
+          <div class="skill-level">WebRTC</div>
+          <div class="skill-desc">One-to-one voice and video calls, screen sharing, live chat over websockets.</div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-name">Architecture &amp; State</div>
+          <div class="skill-level">Clean Architecture</div>
+          <div class="skill-desc">Feature-first structure with Riverpod or Provider.</div>
         </div>
         <div class="skill-cell">
           <div class="skill-name">Backend &amp; ERP Integration</div>
-          <div class="skill-level">Expert · 90%</div>
-          <div class="skill-bar">
-            <div class="skill-fill" data-w="90"></div>
-          </div>
-          <div class="skill-desc">REST APIs, websockets and ERP backends such as Odoo (JSON-RPC, versions 16 to 20).</div>
-        </div>
-        <div class="skill-cell">
-          <div class="skill-name">State Management</div>
-          <div class="skill-level">Advanced · 85%</div>
-          <div class="skill-bar">
-            <div class="skill-fill" data-w="85"></div>
-          </div>
-          <div class="skill-desc">Riverpod and Provider with Clean Architecture.</div>
+          <div class="skill-level">REST · JSON-RPC</div>
+          <div class="skill-desc">Odoo 17 to 20 from one codebase, plus REST APIs and websockets.</div>
         </div>
         <div class="skill-cell">
           <div class="skill-name">Firebase</div>
-          <div class="skill-level">Advanced · 85%</div>
-          <div class="skill-bar">
-            <div class="skill-fill" data-w="85"></div>
-          </div>
-          <div class="skill-desc">Auth, Firestore, Cloud Messaging and App Check.</div>
+          <div class="skill-level">Auth · Firestore · FCM</div>
+          <div class="skill-desc">Sign-in, data, push notifications and App Check.</div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-name">Offline &amp; Storage</div>
+          <div class="skill-level">Hive · Isar · SQLite</div>
+          <div class="skill-desc">Caching, queued changes and sync conflict handling.</div>
+        </div>
+        <div class="skill-cell">
+          <div class="skill-name">Testing &amp; CI</div>
+          <div class="skill-level">1,390+ tests in one app</div>
+          <div class="skill-desc">Unit and widget tests, with GitHub Actions builds.</div>
         </div>
         <div class="skill-cell">
           <div class="skill-name">Store Releases</div>
-          <div class="skill-level">Advanced · 85%</div>
-          <div class="skill-bar">
-            <div class="skill-fill" data-w="85"></div>
-          </div>
-          <div class="skill-desc">Signing, listings, review and publishing on Google Play and the App Store.</div>
+          <div class="skill-level">15+ apps released</div>
+          <div class="skill-desc">Signing, listings, review fixes and publishing on both stores.</div>
         </div>
       </div>
 
       <div class="tech-row fade-in">
         <span class="tech-chip">Flutter</span>
         <span class="tech-chip">Dart</span>
+        <span class="tech-chip">Kotlin</span>
+        <span class="tech-chip">Swift</span>
         <span class="tech-chip">Riverpod</span>
         <span class="tech-chip">Provider</span>
         <span class="tech-chip">Freezed</span>
+        <span class="tech-chip">GoRouter</span>
         <span class="tech-chip">Dio</span>
+        <span class="tech-chip">WebRTC</span>
+        <span class="tech-chip">Firebase</span>
         <span class="tech-chip">Hive</span>
         <span class="tech-chip">Isar</span>
-        <span class="tech-chip">Firebase</span>
-        <span class="tech-chip">GoRouter</span>
-        <span class="tech-chip">WebRTC</span>
-        <span class="tech-chip">Kotlin</span>
-        <span class="tech-chip">Figma</span>
+        <span class="tech-chip">SQLite</span>
+        <span class="tech-chip">GitHub Actions</span>
         <span class="tech-chip">Git / GitHub</span>
+        <span class="tech-chip">Figma</span>
       </div>
     </div>
   </section>
@@ -1125,20 +1216,23 @@
         <div class="exp-item fade-in">
           <div class="exp-meta">
             <div class="period">Dec 2024 – Present</div>
-            <div>Flutter Developer</div>
+            <div>Full-time</div>
           </div>
           <div>
             <h3 class="exp-role">Flutter Developer</h3>
             <div class="exp-company">Cybrosys Technologies — Kozhikode, Kerala (On-site)</div>
             <p class="exp-desc">
-              Building business apps for Android and iOS on Odoo ERP and Firebase backends, from first commit to store release. Joined as a Flutter Developer Trainee (Dec 2024 – Jun 2025).
+              Building business apps for Android and iOS on ERP and Firebase backends, from first commit to store release. Joined as a Flutter Developer Trainee (Dec 2024 – Jun 2025).
             </p>
             <ul class="exp-bullets">
-              <li>Built an enterprise HR app integrated end-to-end with Odoo: geofenced attendance with QR fallback, leave, payslips, Arabic RTL and offline caching</li>
-              <li>Built a point-of-sale app that connects Odoo POS to card terminals through native Android (Kotlin) integration</li>
-              <li>Built Mobo Sales with an Odoo 17–20 compatibility layer and 1,300+ tests; contributed to Mobo Billing and Mobo Delivery</li>
-              <li>Release and maintain apps on Google Play and the App Store, including signing, listings and review</li>
-              <li>Lead Mobo product demos for international Odoo clients</li>
+              <li>Built an enterprise HR app: geofenced attendance with a QR fallback, leave, payslips, salary advances, chat and an SOS alert that works offline, in English and Arabic (RTL)</li>
+              <li>Built a point-of-sale app whose native Kotlin sends sales and refunds to card terminals and records the result on the order</li>
+              <li>Built mobo Sales: 800+ downloads, one codebase for Odoo 17 to 20 and 1,390+ tests</li>
+              <li>Building mobo Discuss (launching soon): WebRTC voice and video calls, screen sharing and end-to-end encrypted push</li>
+              <li>Built the mobo KPI Dashboard from scratch, with a working first version in 10 days</li>
+              <li>Contribute to mobo Delivery and mobo Billing, and audited 16 mobo apps for duplicated code and security gaps</li>
+              <li>Release apps on Google Play and the App Store, 15+ so far: signing, listings, review fixes and Apple rejections</li>
+              <li>Presented mobo in 45+ live product demos for international clients, and built six concept apps for specific ones</li>
             </ul>
           </div>
         </div>
@@ -1187,8 +1281,25 @@
       <div class="projects-grid fade-in">
         <div class="proj-card">
           <div class="proj-num">01</div>
+          <h3 class="proj-title">mobo Sales</h3>
+          <p class="proj-desc">Built at Cybrosys as part of its open-source mobo suite. Quotations, invoices, payments, deliveries and stock for sales teams, with signature capture, voice search and business card scanning. One codebase supports Odoo 17 to 20.</p>
+          <div class="proj-stack">
+            <span class="proj-tag">Flutter</span>
+            <span class="proj-tag">Provider</span>
+            <span class="proj-tag">Odoo API</span>
+            <span class="proj-tag">1,390+ tests</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_sales" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Sales: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6754192867" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Sales: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_sales" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Sales: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-num">02</div>
           <h3 class="proj-title">Enterprise HR App</h3>
-          <p class="proj-desc">Built at Cybrosys for a client. GPS-geofenced attendance with QR fallback, leave, payslips with PDF, salary advances, Odoo chat with voice messages and an emergency SOS, with full Arabic RTL and offline caching.</p>
+          <p class="proj-desc">Built at Cybrosys for a client. GPS-geofenced attendance with a QR fallback, leave, payslip PDFs, salary advances, chat with voice messages and an emergency SOS. Runs in English and Arabic (RTL) and keeps working offline.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
             <span class="proj-tag">Riverpod</span>
@@ -1198,9 +1309,9 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">02</div>
+          <div class="proj-num">03</div>
           <h3 class="proj-title">Point of Sale with Card Terminals</h3>
-          <p class="proj-desc">Built at Cybrosys for a hospitality client. Runs Odoo POS inside the app and connects it to card terminals through native Kotlin, writing payment results back into the Odoo order.</p>
+          <p class="proj-desc">Built at Cybrosys for a hospitality client and live on Google Play. Runs Odoo POS inside the app, sends sales and refunds to card terminals through native Kotlin, and writes the result back to the order.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
             <span class="proj-tag">Kotlin</span>
@@ -1210,62 +1321,222 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">03</div>
-          <h3 class="proj-title">Mobo Sales</h3>
-          <p class="proj-desc">Part of the open-source Mobo suite at Cybrosys. Quotations, invoices, payments, deliveries and stock for Odoo 17–20, with OCR business-card capture, voice search and signatures. Live on Google Play and the App Store.</p>
-          <div class="proj-stack">
-            <span class="proj-tag">Flutter</span>
-            <span class="proj-tag">Odoo API</span>
-            <span class="proj-tag">Provider</span>
-            <span class="proj-tag">1,300+ tests</span>
-          </div>
-          <a href="https://github.com/mobo-open-source/mobo_sales" target="_blank" class="proj-link">
-            View the Mobo repo
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </a>
-        </div>
-
-        <div class="proj-card">
           <div class="proj-num">04</div>
-          <h3 class="proj-title">Mobo Billing <span style="font-weight:400;font-size:.8em">(contributor)</span></h3>
-          <p class="proj-desc">Contributed from the early stages to invoicing and billing for Odoo, synchronised with the core ERP. Live on Google Play and the App Store.</p>
+          <h3 class="proj-title">mobo Discuss <span class="proj-note">(launching soon)</span></h3>
+          <p class="proj-desc">Team chat for Odoo that I'm building at Cybrosys, with WebRTC voice and video calls, screen sharing and end-to-end encrypted push. On Android, native Kotlin makes calls ring even when the app is closed.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
-            <span class="proj-tag">Odoo RPC</span>
-            <span class="proj-tag">Provider</span>
-            <span class="proj-tag">Dart</span>
+            <span class="proj-tag">Riverpod</span>
+            <span class="proj-tag">WebRTC</span>
+            <span class="proj-tag">Kotlin &amp; Swift</span>
+            <span class="proj-tag">1,290+ tests</span>
           </div>
-          <a href="https://github.com/mobo-open-source/mobo_billing" target="_blank" class="proj-link">
-            View the Mobo repo
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </a>
         </div>
 
         <div class="proj-card">
           <div class="proj-num">05</div>
           <h3 class="proj-title">Finance Tracker</h3>
-          <p class="proj-desc">Personal project. An Android finance tracker that adds expenses from UPI screenshots, voice notes, payment notifications and bank SMS, with budgets, savings goals and insights. Entries are stored on the phone, with optional Google Drive backup.</p>
+          <p class="proj-desc">Personal project. An Android expense tracker that adds entries from UPI notifications, bank SMS, payment screenshots and voice notes. A native Kotlin listener picks up payments, and entries stay on the phone with optional Google Drive backup.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
-            <span class="proj-tag">Dart</span>
-            <span class="proj-tag">Gemini</span>
-            <span class="proj-tag">Google Drive</span>
+            <span class="proj-tag">Riverpod</span>
+            <span class="proj-tag">SQLite</span>
+            <span class="proj-tag">Kotlin</span>
+            <span class="proj-tag">140+ tests</span>
           </div>
-          <a href="https://github.com/muhammedshehzad/Finance-Tracker" target="_blank" class="proj-link">
-            View on GitHub
-            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-              <path d="M2 10L10 2M10 2H4M10 2V8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                stroke-linejoin="round" />
-            </svg>
-          </a>
+          <div class="proj-links">
+            <a href="https://github.com/muhammedshehzad/Finance-Tracker" target="_blank" rel="noopener" class="proj-link" aria-label="Finance Tracker: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-num">06</div>
+          <h3 class="proj-title">mobo KPI Dashboard</h3>
+          <p class="proj-desc">An analytics app I built from scratch at Cybrosys. A chart editor previews live business data as you edit, and ready-made dashboards cover 10 business modules.</p>
+          <div class="proj-stack">
+            <span class="proj-tag">Flutter</span>
+            <span class="proj-tag">Riverpod</span>
+            <span class="proj-tag">Clean Architecture</span>
+            <span class="proj-tag">870+ tests</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-num">07</div>
+          <h3 class="proj-title">mobo Delivery <span class="proj-note">(contributor)</span></h3>
+          <p class="proj-desc">Delivery app for drivers and warehouse staff. I overhauled the multi-stop route planner, added lot and serial number editing, and worked on offline sync conflicts.</p>
+          <div class="proj-stack">
+            <span class="proj-tag">Flutter</span>
+            <span class="proj-tag">BLoC</span>
+            <span class="proj-tag">Maps</span>
+            <span class="proj-tag">Offline sync</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_delivery" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Delivery: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6756039115" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Delivery: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_delivery" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Delivery: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-num">08</div>
+          <h3 class="proj-title">mobo Billing <span class="proj-note">(contributor)</span></h3>
+          <p class="proj-desc">Invoicing, credit notes and payments for Odoo. I've worked on it from the early stages, including two-factor sign-in, session handling and tests.</p>
+          <div class="proj-stack">
+            <span class="proj-tag">Flutter</span>
+            <span class="proj-tag">Provider</span>
+            <span class="proj-tag">Odoo RPC</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_billing" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Billing: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6758338617" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Billing: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_billing" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Billing: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- STORE APPS -->
+  <section id="apps">
+    <div class="section-inner">
+      <p class="section-label fade-in">Store apps</p>
+      <h2 class="section-title fade-in">Live on Google Play and the App Store</h2>
+      <div class="section-line fade-in"></div>
+      <p class="apps-intro fade-in">
+        Cybrosys apps I've built, contributed to or taken through store review. Client apps aren't listed here.
+      </p>
+
+      <ul class="apps-list fade-in">
+        <li class="app-row">
+          <span class="app-name">mobo Sales</span>
+          <span class="app-role">Built it</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_sales" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Sales: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6754192867" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Sales: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_sales" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Sales: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Delivery</span>
+          <span class="app-role">Contributor</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_delivery" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Delivery: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6756039115" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Delivery: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_delivery" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Delivery: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Billing</span>
+          <span class="app-role">Contributor</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_billing" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Billing: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6758338617" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Billing: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_billing" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Billing: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo FullSuite</span>
+          <span class="app-role">Fixes and releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.odoo_mobile_community" target="_blank" rel="noopener" class="proj-link" aria-label="mobo FullSuite: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6743953967" target="_blank" rel="noopener" class="proj-link" aria-label="mobo FullSuite: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo CRM</span>
+          <span class="app-role">Fixes and releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_crm" target="_blank" rel="noopener" class="proj-link" aria-label="mobo CRM: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6756002668" target="_blank" rel="noopener" class="proj-link" aria-label="mobo CRM: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_crm" target="_blank" rel="noopener" class="proj-link" aria-label="mobo CRM: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo POS</span>
+          <span class="app-role">Fixes and releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_pos" target="_blank" rel="noopener" class="proj-link" aria-label="mobo POS: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6756057661" target="_blank" rel="noopener" class="proj-link" aria-label="mobo POS: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_pos" target="_blank" rel="noopener" class="proj-link" aria-label="mobo POS: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Attendance</span>
+          <span class="app-role">Store releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_attendance" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Attendance: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6758201791" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Attendance: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_attendance" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Attendance: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Expenses</span>
+          <span class="app-role">Store releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_expenses" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Expenses: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6757782897" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Expenses: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_expense" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Expenses: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Fleet</span>
+          <span class="app-role">Store releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_projects" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Fleet: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6757746252" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Fleet: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_fleet" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Fleet: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Inventory</span>
+          <span class="app-role">Store releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_inventory" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Inventory: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6757256486" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Inventory: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_inventory" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Inventory: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Manufacturing</span>
+          <span class="app-role">Store releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_manufacturing_app" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Manufacturing: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6756054646" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Manufacturing: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_manufacturing" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Manufacturing: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Rental</span>
+          <span class="app-role">Store releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_rental" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Rental: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6758336679" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Rental: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_rental" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Rental: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">mobo Todo</span>
+          <span class="app-role">Store releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_todo" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Todo: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6757523580" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Todo: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://github.com/mobo-open-source/mobo_todo" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Todo: Code">Code <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+        <li class="app-row">
+          <span class="app-name">Horilla Mobile</span>
+          <span class="app-role">Store releases</span>
+          <div class="proj-links">
+            <a href="https://play.google.com/store/apps/details?id=com.cybrosys.horilla_project" target="_blank" rel="noopener" class="proj-link" aria-label="Horilla Mobile: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+            <a href="https://apps.apple.com/app/id6744724397" target="_blank" rel="noopener" class="proj-link" aria-label="Horilla Mobile: App Store">App Store <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
+          </div>
+        </li>
+      </ul>
+
+      <p class="apps-note fade-in">
+        These apps belong to Cybrosys Technologies. See the full suite on the <a href="https://www.cybrosys.com/mobo/" target="_blank" rel="noopener">mobo website</a>, <a href="https://play.google.com/store/apps/dev?id=7163004064816759344" target="_blank" rel="noopener">Google Play</a>, the <a href="https://apps.apple.com/developer/id1805306445" target="_blank" rel="noopener">App Store</a> and <a href="https://github.com/mobo-open-source" target="_blank" rel="noopener">GitHub</a>.
+      </p>
     </div>
   </section>
 
@@ -1279,7 +1550,7 @@
       <div class="contact-grid">
         <div class="fade-in">
           <p class="contact-intro">
-            Want to talk about Flutter, Odoo integration or one of my apps? Send me a message.
+            Want to talk about Flutter, native integrations or one of my apps? Send me a message.
           </p>
           <div class="contact-info">
             <div class="contact-row">
@@ -1321,7 +1592,8 @@
               <textarea id="message" name="message" rows="5" placeholder="Your message..."
                 required></textarea>
             </div>
-            <button type="submit" class="btn-send" id="send-btn">Send Message</button>
+            <button type="submit" class="btn-send" id="send-btn">Open in Email</button>
+            <p class="form-note" id="form-note" role="status">Opens your email app with the message filled in.</p>
           </form>
         </div>
       </div>
@@ -1374,39 +1646,19 @@
     // Trigger hero immediately
     document.querySelectorAll('#home .fade-in').forEach(el => el.classList.add('visible'));
 
-    // ── Skill bars
-    const barObs = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.querySelectorAll('.skill-fill').forEach(f => {
-            f.style.width = f.dataset.w + '%';
-          });
-          barObs.unobserve(en.target);
-        }
-      });
-    }, { threshold: 0.2 });
-    const sg = document.getElementById('skills-grid');
-    if (sg) barObs.observe(sg);
-
     // ── Back to top
     const btt = document.getElementById('btt');
     window.addEventListener('scroll', () => {
       btt.classList.toggle('visible', window.scrollY > 400);
     });
 
-    // ── Contact form (simple mailto fallback)
+    // ── Contact form: opens the visitor's email app, nothing is sent from this page
     document.getElementById('contact-form').addEventListener('submit', function (e) {
       e.preventDefault();
-      const btn = document.getElementById('send-btn');
-      btn.textContent = 'Sent ✓';
-      btn.style.opacity = '0.6';
-      btn.disabled = true;
-      // Open mailto as fallback
-      const name = this.name.value;
-      const subj = encodeURIComponent(this.subject.value);
-      const body = encodeURIComponent(`Hi Shehzad,\n\n${this.message.value}\n\n— ${name}`);
+      const subj = encodeURIComponent(this.elements.subject.value);
+      const body = encodeURIComponent(`Hi Shehzad,\n\n${this.elements.message.value}\n\n${this.elements.name.value}\n${this.elements.email.value}`);
       window.location.href = `mailto:shehzadchechu7@gmail.com?subject=${subj}&body=${body}`;
-      setTimeout(() => { btn.textContent = 'Send Message'; btn.style.opacity = '1'; btn.disabled = false; this.reset(); }, 3000);
+      document.getElementById('form-note').textContent = 'Press send in your email app to finish. If it did not open, write to shehzadchechu7@gmail.com.';
     });
   </script>
 </body>
