@@ -6,6 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhammed Shehzad — Flutter Developer</title>
   <meta name="description" content="Muhammed Shehzad, Flutter developer at Cybrosys Technologies. Builds HR, sales and card payment apps for Android and iOS with Flutter, native Kotlin and Swift, and releases them on Google Play and the App Store." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://muhammedshehzad.github.io/" />
+  <meta property="og:title" content="Muhammed Shehzad — Flutter Developer" />
+  <meta property="og:description" content="Muhammed Shehzad, Flutter developer at Cybrosys Technologies. Builds HR, sales and card payment apps for Android and iOS with Flutter, native Kotlin and Swift, and releases them on Google Play and the App Store." />
+  <meta property="og:image" content="https://muhammedshehzad.github.io/assets/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap"
@@ -555,6 +563,25 @@
       color: var(--muted);
     }
 
+    .proj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .proj-head .proj-num {
+      margin-bottom: 1rem;
+    }
+
+    .app-icon {
+      flex: none;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 22%;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
     .proj-title {
       font-family: var(--serif);
       font-size: 1.4rem;
@@ -629,6 +656,7 @@
 
     .proj-links .proj-link {
       margin-top: 0;
+      white-space: nowrap;
     }
 
     /* ─── STORE APPS ───────────────────────────────────── */
@@ -643,29 +671,39 @@
       margin: -1rem 0 2rem;
     }
 
+    /* columns are sized by their content, so they hold at any text size */
     .apps-list {
       list-style: none;
       border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(max-content, 1.3fr) minmax(max-content, 1fr) repeat(3, max-content);
+      column-gap: 2rem;
     }
 
     .app-row {
       display: grid;
-      grid-template-columns: 1.2fr 1fr 340px;
-      gap: 1rem 2rem;
-      align-items: baseline;
-      padding: 1.1rem 0;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-items: center;
+      padding: 0.9rem 0;
       border-bottom: 1px solid var(--border);
     }
 
     .app-row .proj-links {
-      display: grid;
-      grid-template-columns: 130px 120px 1fr;
-      gap: 0;
+      display: contents;
+    }
+
+    .app-row .proj-link {
+      align-self: center;
     }
 
     .app-name {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
       font-family: var(--serif);
       font-size: 1.15rem;
+      line-height: 1.25;
     }
 
     .app-role {
@@ -839,7 +877,9 @@
 
     .footer-links {
       display: flex;
-      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 2rem;
     }
 
     .footer-links a {
@@ -991,21 +1031,25 @@
         grid-template-columns: 1fr;
         gap: 3rem;
       }
+    }
+
+    /* em, so the list also stacks earlier when the reader uses larger text */
+    @media (max-width: 56.25em) {
+      .apps-list {
+        display: block;
+      }
 
       .app-row {
-        grid-template-columns: 1fr auto;
-        gap: 0.6rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.8rem 1rem;
       }
 
       .app-row .proj-links {
-        grid-column: 1 / -1;
         display: flex;
+        flex-basis: 100%;
         gap: 0.6rem 1.5rem;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
       }
     }
 
@@ -1284,8 +1328,13 @@
 
       <div class="projects-grid fade-in">
         <div class="proj-card">
-          <div class="proj-num">01</div>
-          <h3 class="proj-title">mobo Sales</h3>
+          <div class="proj-head">
+            <div>
+              <div class="proj-num">01</div>
+              <h3 class="proj-title">mobo Sales</h3>
+            </div>
+            <img class="app-icon" src="assets/icons/mobo-sales.webp" width="48" height="48" alt="" loading="lazy" />
+          </div>
           <p class="proj-desc">Built at Cybrosys as part of its open-source mobo suite. Quotations, invoices, payments, deliveries and stock for sales teams, with signature capture, voice search and business card scanning. One codebase supports Odoo 17 to 20.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
@@ -1301,8 +1350,12 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">02</div>
-          <h3 class="proj-title">Enterprise HR App</h3>
+          <div class="proj-head">
+            <div>
+              <div class="proj-num">02</div>
+              <h3 class="proj-title">Enterprise HR App</h3>
+            </div>
+          </div>
           <p class="proj-desc">Built at Cybrosys for a client. GPS-geofenced attendance with a QR fallback, leave, payslip PDFs, salary advances, chat with voice messages and an emergency SOS. Runs in English and Arabic (RTL) and keeps working offline.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
@@ -1313,8 +1366,12 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">03</div>
-          <h3 class="proj-title">Point of Sale with Card Terminals</h3>
+          <div class="proj-head">
+            <div>
+              <div class="proj-num">03</div>
+              <h3 class="proj-title">Point of Sale with Card Terminals</h3>
+            </div>
+          </div>
           <p class="proj-desc">Built at Cybrosys for a hospitality client and live on Google Play. Runs Odoo POS inside the app, sends sales and refunds to card terminals through native Kotlin, and writes the result back to the order.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
@@ -1325,8 +1382,12 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">04</div>
-          <h3 class="proj-title">mobo Discuss <span class="proj-note">(launching soon)</span></h3>
+          <div class="proj-head">
+            <div>
+              <div class="proj-num">04</div>
+              <h3 class="proj-title">mobo Discuss <span class="proj-note">(launching soon)</span></h3>
+            </div>
+          </div>
           <p class="proj-desc">Team chat for Odoo that I'm building at Cybrosys, with WebRTC voice and video calls, screen sharing and end-to-end encrypted push. On Android, native Kotlin makes calls ring even when the app is closed.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
@@ -1338,8 +1399,13 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">05</div>
-          <h3 class="proj-title">Finance Tracker</h3>
+          <div class="proj-head">
+            <div>
+              <div class="proj-num">05</div>
+              <h3 class="proj-title">Finance Tracker</h3>
+            </div>
+            <img class="app-icon" src="assets/icons/finance-tracker.webp" width="48" height="48" alt="" loading="lazy" />
+          </div>
           <p class="proj-desc">Personal project. An Android expense tracker that adds entries from UPI notifications, bank SMS, payment screenshots and voice notes. A native Kotlin listener picks up payments, and entries stay on the phone with optional Google Drive backup.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
@@ -1354,8 +1420,12 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">06</div>
-          <h3 class="proj-title">mobo KPI Dashboard</h3>
+          <div class="proj-head">
+            <div>
+              <div class="proj-num">06</div>
+              <h3 class="proj-title">mobo KPI Dashboard</h3>
+            </div>
+          </div>
           <p class="proj-desc">An analytics app I built from scratch at Cybrosys. A chart editor previews live business data as you edit, and ready-made dashboards cover 10 business modules.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
@@ -1366,8 +1436,13 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">07</div>
-          <h3 class="proj-title">mobo Delivery <span class="proj-note">(contributor)</span></h3>
+          <div class="proj-head">
+            <div>
+              <div class="proj-num">07</div>
+              <h3 class="proj-title">mobo Delivery <span class="proj-note">(contributor)</span></h3>
+            </div>
+            <img class="app-icon" src="assets/icons/mobo-delivery.webp" width="48" height="48" alt="" loading="lazy" />
+          </div>
           <p class="proj-desc">Delivery app for drivers and warehouse staff. I overhauled the multi-stop route planner, added lot and serial number editing, and worked on offline sync conflicts.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
@@ -1383,8 +1458,13 @@
         </div>
 
         <div class="proj-card">
-          <div class="proj-num">08</div>
-          <h3 class="proj-title">mobo Billing <span class="proj-note">(contributor)</span></h3>
+          <div class="proj-head">
+            <div>
+              <div class="proj-num">08</div>
+              <h3 class="proj-title">mobo Billing <span class="proj-note">(contributor)</span></h3>
+            </div>
+            <img class="app-icon" src="assets/icons/mobo-billing.webp" width="48" height="48" alt="" loading="lazy" />
+          </div>
           <p class="proj-desc">Invoicing, credit notes and payments for Odoo. I've worked on it from the early stages, including two-factor sign-in, session handling and tests.</p>
           <div class="proj-stack">
             <span class="proj-tag">Flutter</span>
@@ -1413,7 +1493,7 @@
 
       <ul class="apps-list fade-in">
         <li class="app-row">
-          <span class="app-name">mobo Sales</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-sales.webp" width="48" height="48" alt="" loading="lazy" />mobo Sales</span>
           <span class="app-role">Built it</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_sales" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Sales: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1422,7 +1502,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Delivery</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-delivery.webp" width="48" height="48" alt="" loading="lazy" />mobo Delivery</span>
           <span class="app-role">Contributor</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_delivery" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Delivery: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1431,7 +1511,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Billing</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-billing.webp" width="48" height="48" alt="" loading="lazy" />mobo Billing</span>
           <span class="app-role">Contributor</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_billing" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Billing: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1440,7 +1520,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo FullSuite</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-fullsuite.webp" width="48" height="48" alt="" loading="lazy" />mobo FullSuite</span>
           <span class="app-role">Fixes and releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.odoo_mobile_community" target="_blank" rel="noopener" class="proj-link" aria-label="mobo FullSuite: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1448,7 +1528,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo CRM</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-crm.webp" width="48" height="48" alt="" loading="lazy" />mobo CRM</span>
           <span class="app-role">Fixes and releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_crm" target="_blank" rel="noopener" class="proj-link" aria-label="mobo CRM: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1457,7 +1537,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo POS</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-pos.webp" width="48" height="48" alt="" loading="lazy" />mobo POS</span>
           <span class="app-role">Fixes and releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_pos" target="_blank" rel="noopener" class="proj-link" aria-label="mobo POS: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1466,7 +1546,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Attendance</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-attendance.webp" width="48" height="48" alt="" loading="lazy" />mobo Attendance</span>
           <span class="app-role">Store releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_attendance" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Attendance: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1475,7 +1555,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Expenses</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-expenses.webp" width="48" height="48" alt="" loading="lazy" />mobo Expenses</span>
           <span class="app-role">Store releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_expenses" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Expenses: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1484,7 +1564,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Fleet</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-fleet.webp" width="48" height="48" alt="" loading="lazy" />mobo Fleet</span>
           <span class="app-role">Store releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_projects" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Fleet: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1493,7 +1573,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Inventory</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-inventory.webp" width="48" height="48" alt="" loading="lazy" />mobo Inventory</span>
           <span class="app-role">Store releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_inventory" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Inventory: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1502,7 +1582,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Manufacturing</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-manufacturing.webp" width="48" height="48" alt="" loading="lazy" />mobo Manufacturing</span>
           <span class="app-role">Store releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_manufacturing_app" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Manufacturing: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1511,7 +1591,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Rental</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-rental.webp" width="48" height="48" alt="" loading="lazy" />mobo Rental</span>
           <span class="app-role">Store releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_rental" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Rental: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1520,7 +1600,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">mobo Todo</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/mobo-todo.webp" width="48" height="48" alt="" loading="lazy" />mobo Todo</span>
           <span class="app-role">Store releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.mobo_todo" target="_blank" rel="noopener" class="proj-link" aria-label="mobo Todo: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
@@ -1529,7 +1609,7 @@
           </div>
         </li>
         <li class="app-row">
-          <span class="app-name">Horilla Mobile</span>
+          <span class="app-name"><img class="app-icon" src="assets/icons/horilla-mobile.webp" width="48" height="48" alt="" loading="lazy" />Horilla Mobile</span>
           <span class="app-role">Store releases</span>
           <div class="proj-links">
             <a href="https://play.google.com/store/apps/details?id=com.cybrosys.horilla_project" target="_blank" rel="noopener" class="proj-link" aria-label="Horilla Mobile: Google Play">Google Play <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><use href="#arrow" /></svg></a>
